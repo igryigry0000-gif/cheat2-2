@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "spcheats",
+  "version": "${version}",
+  "name": "Singleplayer Cheats",
+  "description": "Aim, KillAura, ESP с меню. Только одиночный мир.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.cheat.CheatClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

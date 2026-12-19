@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Spcheats Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--acc:#4f8cff;--acc2:#8b5cf6;--bg:#07080c;--pan:#0d1017;--card:#131722;--card2:#1a1f2d;--line:#232a3a;--tx:#e9ecf4;--mut:#7f89a0;--ok:#22c55e;--bad:#ef4444}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:radial-gradient(900px 500px at 85% -5%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 65%),radial-gradient(700px 400px at -5% 105%,color-mix(in srgb,var(--acc2) 16%,transparent),transparent 60%),var(--bg);color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,sans-serif;display:flex;user-select:none;overflow:hidden}
+aside{width:240px;background:var(--pan);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;gap:11px;align-items:center;font-weight:800;font-size:18px;margin:0 6px 4px}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 45%,transparent)}
+.ver{color:var(--mut);font-size:11px;margin:0 6px 20px 55px}
+.grp{font-size:10px;letter-spacing:1.4px;color:var(--mut);margin:14px 10px 6px}
+.nav{padding:10px 12px;border-radius:11px;color:var(--mut);cursor:pointer;display:flex;gap:11px;align-items:center;transition:.15s}
+.nav:hover{color:#fff;background:#ffffff08}
+.nav.on{color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 24%,transparent),transparent);box-shadow:inset 3px 0 0 var(--acc)}
+.nav b{margin-left:auto;font-size:11px;background:var(--acc);color:#fff;border-radius:9px;padding:1px 8px;display:none}
+.nav b.s{display:block}
+.sp{flex:1}
+.conn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:12px;color:var(--mut)}
+.conn b{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:13px;margin-bottom:3px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 10px var(--bad)}.dot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.wrap{flex:1;display:flex;flex-direction:column;min-width:0}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 30px;background:#0b0e1488;backdrop-filter:blur(8px)}
+header h1{font-size:20px}header .s{color:var(--mut);font-size:12px}
+.sw8{display:flex;gap:7px;margin-left:auto}.sw8 span{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.15s}.sw8 span.on{border-color:#fff;transform:scale(1.15)}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:9px 15px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;transition:.15s}
+.btn:hover{border-color:var(--acc)}.btn.pr{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0}.btn.dg{background:#3a1519;border-color:#6b1f27;color:#ff8d95}
+main{flex:1;overflow:auto;padding:26px 30px}
+.page{display:none}.page.on{display:block;animation:f .25s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.st small{color:var(--mut);font-size:11px;letter-spacing:1px;text-transform:uppercase}.st div{font-size:24px;font-weight:700;margin-top:4px}.st div em{font-style:normal;font-size:13px;color:var(--mut);font-weight:500}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;position:relative;transition:.18s;overflow:hidden}
+.mod:hover{transform:translateY(-3px)}
+.mod.on{border-color:var(--acc);background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 20%,var(--card)),var(--card) 72%);box-shadow:0 10px 34px color-mix(in srgb,var(--acc) 22%,transparent)}
+.mod .ic{font-size:30px;margin-bottom:14px}.mod h3{font-size:17px}.mod p{color:var(--mut);font-size:12px;margin-top:3px;min-height:34px}
+.mod .tag{position:absolute;bottom:16px;right:18px;font-size:10px;letter-spacing:1px;color:var(--mut)}.mod.on .tag{color:var(--ok)}
+.sw{position:absolute;top:20px;right:18px;width:44px;height:25px;border-radius:13px;background:#313950;transition:.18s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.18s}.mod.on .sw{background:var(--ok)}.mod.on .sw::after{left:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+.card h2{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.row{display:grid;grid-template-columns:200px 1fr 60px;gap:16px;align-items:center;margin-bottom:16px}.row:last-child{margin-bottom:0}
+.val{text-align:right;color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p,50%),#2a3145 var(--p,50%));outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid var(--acc);cursor:pointer}
+.seg{display:flex;background:var(--card2);border-radius:11px;padding:3px;grid-column:2/4}.seg div{flex:1;text-align:center;padding:8px 0;border-radius:9px;cursor:pointer;color:var(--mut)}.seg div.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:600}
+.pre{display:flex;gap:10px;flex-wrap:wrap}
+.it{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card2);border-radius:12px;margin-bottom:8px}.it span{flex:1}.it small{color:var(--mut)}
+.it .btn{padding:6px 12px;font-size:12px}
+.lg{font:12px/1.7 Consolas,monospace;color:#aab4cc;max-height:300px;overflow:auto}.lg i{color:var(--mut);font-style:normal;margin-right:8px}.lg b{color:var(--acc)}
+input.tx{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit;flex:1;outline:0;user-select:text}
+.toast{position:fixed;right:26px;bottom:22px;background:#12301f;border:1px solid #1f6b3d;color:#7dffb0;padding:8px 14px;border-radius:10px;font-size:12px;opacity:0;transition:.25s}.toast.show{opacity:1}
+</style></head><body>
+<aside>
+ <div class="logo"><i>⚔</i>Spcheats</div><div class="ver">Panel v2.0 · Fabric 1.21.1</div>
+ <div class="grp">ГЛАВНОЕ</div>
+ <div class="nav on" data-p="dash">📊 Дашборд<b id="nAct"></b></div>
+ <div class="grp">МОДУЛИ</div>
+ <div class="nav" data-p="combat">⚔️ Бой</div>
+ <div class="nav" data-p="vis">👁 Визуал</div>
+ <div class="grp">ДАННЫЕ</div>
+ <div class="nav" data-p="prof">💾 Профили</div>
+ <div class="nav" data-p="all">🧩 Все модули</div>
+ <div class="nav" data-p="log">📜 Журнал</div>
+ <div class="sp"></div>
+ <div class="conn"><b><span class="dot" id="dot"></span><span id="stx">Ожидание мода…</span></b><span id="sub">Запусти одиночный мир</span></div>
+</aside>
+<div class="wrap">
+<header><div><h1 id="ttl">Дашборд</h1><div class="s">Изменения применяются в игре мгновенно</div></div>
+ <div class="sw8" id="sw8"></div><button class="btn dg" id="panic">⛔ Выключить всё</button></header>
+<main>
+<section class="page on" id="p-dash">
+ <div class="stats">
+  <div class="st"><small>Активно модулей</small><div id="sA">0 <em>/ 3</em></div></div>
+  <div class="st"><small>Мод</small><div id="sM">—</div></div>
+  <div class="st"><small>Мир</small><div id="sW">—</div></div>
+  <div class="st"><small>Профиль</small><div id="sP">—</div></div>
+ </div>
+ <div class="g3">
+  <div class="mod" data-k="aim"><div class="sw"></div><div class="ic">🎯</div><h3>Aim</h3><p>Наводит камеру на ближайшую цель с настраиваемой плавностью</p><span class="tag">COMBAT</span></div>
+  <div class="mod" data-k="aura"><div class="sw"></div><div class="ic">⚔️</div><h3>KillAura</h3><p>Автоматически бьёт цель в радиусе, учитывая перезарядку оружия</p><span class="tag">COMBAT</span></div>
+  <div class="mod" data-k="esp"><div class="sw"></div><div class="ic">👁</div><h3>ESP</h3><p>Подсвечивает существ контуром сквозь стены</p><span class="tag">VISUAL</span></div>
+ </div>
+ <div class="g2">
+  <div class="card"><h2>Быстрые пресеты</h2><div class="pre" id="presets"></div>
+   <h2 style="margin-top:22px">Текущая конфигурация</h2><div class="lg" id="cfgv"></div></div>
+  <div class="card"><h2>Последние события</h2><div class="lg" id="lgS" style="max-height:230px"></div></div>
+ </div>
+</section>
+<section class="page" id="p-combat">
+ <div class="g2" style="grid-template-columns:1fr 1fr">
+  <div class="card"><h2>🎯 Aim <span class="btn" data-t="aim">переключить</span></h2>
+   <div class="row"><label>Плавность наводки</label><input type="range" data-s="aimSmooth" min="0.05" max="1" step="0.01"><span class="val" data-v="aimSmooth"></span></div>
+   <div class="row"><label>Дальность</label><input type="range" data-s="range" min="2" max="6" step="0.1"><span class="val" data-v="range"></span></div></div>
+  <div class="card"><h2>⚔️ KillAura <span class="btn" data-t="aura">переключить</span></h2>
+   <div class="row"><label>Дальность атаки</label><input type="range" data-s="range" min="2" max="6" step="0.1"><span class="val" data-v="range"></span></div>
+   <div class="row"><label style="color:var(--mut)">Задержка</label><span style="grid-column:2/4;color:var(--mut)">Берётся из перезарядки оружия, как при обычном ударе</span></div></div>
+ </div>
+ <div class="card"><h2>🧠 Ротация</h2>
+  <div class="row"><label>Режим наводки</label><div class="seg" data-seg="rotMode"><div data-v="0">Мгновенная</div><div data-v="1">Плавная</div><div data-v="2">Neural</div></div></div>
+  <div class="row"><label>Скорость поворота</label><input type="range" data-s="turnSpeed" min="5" max="90" step="1"><span class="val" data-v="turnSpeed"></span></div>
+  <div class="row"><label style="color:var(--mut)">Подсказка</label><span style="grid-column:2/4;color:var(--mut)">Плавная и Neural ограничивают градусы за тик. Neural замедляется у цели. KillAura бьёт, когда прицел почти на цели.</span></div></div>
+ <div class="card"><h2>🎛 Фильтр целей</h2><div class="row"><label>Кого атаковать</label><div class="seg" data-seg><div data-v="0">Все</div><div data-v="1">Игроки</div><div data-v="2">Мобы</div></div></div></div>
+</section>
+<section class="page" id="p-vis">
+ <div class="card"><h2>👁 ESP <span class="btn" data-t="esp">переключить</span></h2>
+  <div class="row"><label>Дальность ESP</label><input type="range" data-s="espRange" min="8" max="64" step="1"><span class="val" data-v="espRange"></span></div>
+  <div class="row"><label>Кого подсвечивать</label><div class="seg" data-seg><div data-v="0">Все</div><div data-v="1">Игроки</div><div data-v="2">Мобы</div></div></div></div>
+</section>
+<section class="page" id="p-prof">
+ <div class="card"><h2>Сохранить текущие настройки</h2><div style="display:flex;gap:10px"><input class="tx" id="pn" placeholder="Название профиля"><button class="btn pr" id="ps">Сохранить</button></div></div>
+ <div class="card"><h2>Мои профили</h2><div id="plist"></div></div>
+</section>
+<section class="page" id="p-all"><div id="allm"></div></section>
+<section class="page" id="p-log"><div class="card"><h2>Журнал изменений <span class="btn" id="lc">очистить</span></h2><div class="lg" id="lgF" style="max-height:520px"></div></div></section>
+</main></div>
+<div class="toast" id="toast">Сохранено</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ls={g(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={aim:false,aura:false,esp:false,range:4.2,espRange:48,aimSmooth:1,targetMode:0,rotMode:0,turnSpeed:30,mods:[]};
+const R=['Мгновенная','Плавная','Neural'];
+const CAT={Combat:['Aim','KillAura','TriggerBot'],Movement:['Fly','Speed','Sprint','HighJump'],Visuals:['ESP','Fullbright'],Player:['God','NoFall','AutoRespawn']};
+const CORE={Aim:'aim',KillAura:'aura',ESP:'esp'};
+const mon=n=>CORE[n]?S[CORE[n]]:(S.mods||[]).includes(n);
+function allm(){$('#allm').innerHTML=Object.entries(CAT).map(([c,l])=>`<div class="card"><h2>${c}</h2><div class="pre">${l.map(n=>`<button class="btn ${mon(n)?'pr':''}" data-m="${n}">${n}</button>`).join('')}</div></div>`).join('')}
+const N={aim:'Aim',aura:'KillAura',esp:'ESP',range:'Дальность',espRange:'Дальность ESP',aimSmooth:'Плавность',targetMode:'Цели',rotMode:'Ротация',turnSpeed:'Скорость поворота'};
+const T=['Все','Игроки','Мобы'],COL=['#4f8cff','#8b5cf6','#22c55e','#f59e0b','#ef4444','#06b6d4'];
+const PRE={'Легит':{aim:true,aura:false,esp:false,range:3.5,aimSmooth:0.25},'Рейдж':{aim:true,aura:true,esp:true,range:6,aimSmooth:1},'Только ESP':{aim:false,aura:false,esp:true,espRange:64},'Всё выкл':{aim:false,aura:false,esp:false}};
+let log=ls.g('log',[]),prof=ls.g('prof',{}),cur=ls.g('cur','—'),busy=0,st={alive:false,singleplayer:false},timer;
+const tm=()=>new Date().toLocaleTimeString('ru-RU');
+function say(m){log.unshift([tm(),m]);log=log.slice(0,80);ls.s('log',log)}
+function fmt(k){return k==='espRange'||k==='turnSpeed'?Math.round(S[k]):k==='range'?(+S[k]).toFixed(1):(+S[k]).toFixed(2)}
+function render(){
+ allm();
+ const act=['aim','aura','esp'].filter(k=>S[k]).length;
+ $$('.mod').forEach(m=>{m.classList.toggle('on',!!S[m.dataset.k]);m.querySelector('.tag').dataset.o=1});
+ $$('[data-s]').forEach(e=>{const k=e.dataset.s;e.value=S[k];e.style.setProperty('--p',(S[k]-e.min)/(e.max-e.min)*100+'%')});
+ $$('[data-v]').forEach(e=>{if(!e.dataset.v.match(/^\d$/))e.textContent=fmt(e.dataset.v)});
+ $$('[data-seg] div').forEach(d=>d.classList.toggle('on',+d.dataset.v===S[d.parentElement.dataset.seg||'targetMode']));
+ $$('[data-t]').forEach(b=>{b.textContent=S[b.dataset.t]?'● включено':'○ выключено';b.style.color=S[b.dataset.t]?'var(--ok)':''});
+ $('#sA').innerHTML=act+' <em>/ 3</em>';$('#nAct').textContent=act;$('#nAct').classList.toggle('s',act>0);
+ $('#sM').textContent=st.alive?'Онлайн':'Офлайн';$('#sM').style.color=st.alive?'var(--ok)':'var(--bad)';
+ $('#sW').textContent=!st.alive?'—':st.singleplayer?'Одиночный':'Меню/сервер';$('#sP').textContent=cur;
+ $('#cfgv').innerHTML=Object.keys(N).map(k=>`<i>${N[k]}</i><b>${k==='targetMode'?T[S[k]]:k==='rotMode'?R[S[k]]:typeof S[k]==='boolean'?(S[k]?'ВКЛ':'выкл'):fmt(k)}</b><br>`).join('');
+ $('#lgS').innerHTML=log.slice(0,8).map(l=>`<i>${l[0]}</i>${l[1]}<br>`).join('')||'Пока пусто';
+ $('#lgF').innerHTML=log.map(l=>`<i>${l[0]}</i>${l[1]}<br>`).join('')||'Пока пусто';
+ $('#dot').classList.toggle('ok',st.alive);$('#stx').textContent=st.alive?'Мод подключён':'Ожидание мода…';
+ $('#sub').textContent=st.alive?(st.singleplayer?'Одиночный мир: активно':'Мод запущен, зайди в мир'):'Запусти игру с модом';
+ const pl=$('#plist');pl.innerHTML=Object.keys(prof).map(n=>`<div class="it"><span>💾 ${n}</span><small>${['aim','aura','esp'].filter(k=>prof[n][k]).join(', ')||'без модулей'}</small><button class="btn pr" data-l="${n}">Загрузить</button><button class="btn dg" data-d="${n}">✕</button></div>`).join('')||'<small style="color:var(--mut)">Профилей пока нет</small>';
+}
+function save(){clearTimeout(timer);timer=setTimeout(async()=>{try{await fetch('/api/config',{method:'POST',body:JSON.stringify(S)});$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),900)}catch(e){}},120)}
+function set(k,v,quiet){if(S[k]===v)return;S[k]=v;if(!quiet)say(`<b>${N[k]}</b> → ${k==='targetMode'?T[v]:k==='rotMode'?R[v]:typeof v==='boolean'?(v?'ВКЛ':'выкл'):(k==='espRange'?Math.round(v):v)}`);}
+function apply(o,name){Object.keys(o).forEach(k=>set(k,o[k],1));say(`Загружен профиль <b>${name}</b>`);cur=name;ls.s('cur',cur);render();save()}
+$$('.mod').forEach(m=>m.onclick=()=>{set(m.dataset.k,!S[m.dataset.k]);render();save()});
+$$('[data-t]').forEach(b=>b.onclick=()=>{set(b.dataset.t,!S[b.dataset.t]);render();save()});
+$$('[data-s]').forEach(e=>{e.oninput=()=>{busy=1;S[e.dataset.s]=+e.value;render();save()};e.onchange=()=>{busy=0;say(`<b>${N[e.dataset.s]}</b> → ${fmt(e.dataset.s)}`);render()}});
+$$('[data-seg] div').forEach(d=>d.onclick=()=>{set(d.parentElement.dataset.seg||'targetMode',+d.dataset.v);render();save()});
+$('#panic').onclick=()=>{['aim','aura','esp'].forEach(k=>S[k]=false);say('⛔ Все модули выключены');render();save()};
+$('#presets').innerHTML=Object.keys(PRE).map(n=>`<button class="btn" data-pr="${n}">${n}</button>`).join('');
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.m){const n=t.dataset.m;if(CORE[n])set(CORE[n],!S[CORE[n]]);else{const was=mon(n);S.mods=was?S.mods.filter(x=>x!==n):[...(S.mods||[]),n];say(`<b>${n}</b> → ${was?'выкл':'ВКЛ'}`)}render();save()}
+ if(t.dataset.pr)apply(PRE[t.dataset.pr],t.dataset.pr);
+ if(t.dataset.l)apply(prof[t.dataset.l],t.dataset.l);
+ if(t.dataset.d){delete prof[t.dataset.d];ls.s('prof',prof);render()}});
+$('#ps').onclick=()=>{const n=$('#pn').value.trim();if(!n)return;prof[n]={...S};ls.s('prof',prof);cur=n;ls.s('cur',n);say(`Профиль <b>${n}</b> сохранён`);$('#pn').value='';render()};
+$('#lc').onclick=()=>{log=[];ls.s('log',log);render()};
+const TT={dash:'Дашборд',combat:'Боевые модули',vis:'Визуальные модули',prof:'Профили',log:'Журнал',all:'Все модули'};
+$$('.nav').forEach(n=>n.onclick=()=>{$$('.nav').forEach(x=>x.classList.toggle('on',x===n));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+n.dataset.p));$('#ttl').textContent=TT[n.dataset.p]});
+function theme(c){document.documentElement.style.setProperty('--acc',c);ls.s('acc',c);$$('#sw8 span').forEach(s=>s.classList.toggle('on',s.dataset.c===c))}
+$('#sw8').innerHTML=COL.map(c=>`<span data-c="${c}" style="background:${c}"></span>`).join('');
+$$('#sw8 span').forEach(s=>s.onclick=()=>theme(s.dataset.c));theme(ls.g('acc',COL[0]));
+async function poll(first){try{const r=await(await fetch('/api/state')).json();st=r.status;if(first||!busy)Object.assign(S,r.config);render()}catch(e){}}
+render();poll(true);setInterval(()=>poll(false),2000);
+</script></body></html>
